@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dejpfoiay6yaq"]
+
+[ext_resource type="PackedScene" uid="uid://dw2ibko0uownm" path="res://scenes/gamescene/hud.tscn" id="1_468fp"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_md1ts"]
+
+[node name="GameScene" type="Node3D"]
+
+[node name="HUD" parent="." instance=ExtResource("1_468fp")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_md1ts")

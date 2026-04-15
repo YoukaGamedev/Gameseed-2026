@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://dfg3sap1ydr2q"]
+
+[ext_resource type="VideoStream" uid="uid://c7yjcoadgakm" path="res://assets/videos/inrovideo.ogv" id="1_itrbx"]
+[ext_resource type="Script" uid="uid://cu3xe7gh5f0po" path="res://scripts/introscene/intro_scene.gd" id="1_kvfmx"]
+
+[node name="IntroScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kvfmx")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.111084
+offset_top = -4.0
+offset_right = 7.111084
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_itrbx")
+autoplay = true
+expand = true
+bus = &"Music"

@@ -1,0 +1,165 @@
+[gd_scene load_steps=7 format=3 uid="uid://cqsf74hrrh82f"]
+
+[ext_resource type="Script" uid="uid://dp41a44h8eur5" path="res://scripts/mainmenu/key_config_screen.gd" id="1_tlooy"]
+[ext_resource type="Theme" uid="uid://dtiu0n6l6wa7q" path="res://resources/themes/TextTitleMainMenu.tres" id="2_s4a5x"]
+[ext_resource type="Theme" uid="uid://bhiq78t1nt66g" path="res://resources/themes/TextSubtitleMainMenu.tres" id="3_4e0k1"]
+[ext_resource type="Theme" uid="uid://ckahaaabo44s0" path="res://resources/themes/ButtonMainMenu.tres" id="4_lh3my"]
+[ext_resource type="Script" uid="uid://cx80olrjyot7p" path="res://scripts/mainmenu/button_sound.gd" id="5_4e0k1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y43c5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+
+[node name="KeyConfigScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tlooy")
+
+[node name="Margin" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -487.0
+offset_top = -264.0
+offset_right = 494.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y43c5")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.5
+offset_top = -194.5
+offset_right = 49.5
+offset_bottom = -171.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_s4a5x")
+text = "Key Bindings"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -107.5
+offset_top = -93.0
+offset_right = 110.5
+offset_bottom = 87.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Forward" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 90
+
+[node name="Label" type="Label" parent="VBoxContainer/Forward"]
+layout_mode = 2
+theme = ExtResource("3_4e0k1")
+text = "Forward"
+
+[node name="Button" type="Button" parent="VBoxContainer/Forward"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("4_lh3my")
+text = "Cihuy"
+script = ExtResource("5_4e0k1")
+
+[node name="Left" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 90
+
+[node name="Label" type="Label" parent="VBoxContainer/Left"]
+layout_mode = 2
+theme = ExtResource("3_4e0k1")
+text = "Left"
+
+[node name="Button" type="Button" parent="VBoxContainer/Left"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("4_lh3my")
+text = "Cihuy"
+script = ExtResource("5_4e0k1")
+
+[node name="Backward" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 90
+
+[node name="Label" type="Label" parent="VBoxContainer/Backward"]
+layout_mode = 2
+theme = ExtResource("3_4e0k1")
+text = "Backward"
+
+[node name="Button" type="Button" parent="VBoxContainer/Backward"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("4_lh3my")
+text = "Cihuy"
+script = ExtResource("5_4e0k1")
+
+[node name="Right" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 90
+
+[node name="Label" type="Label" parent="VBoxContainer/Right"]
+layout_mode = 2
+theme = ExtResource("3_4e0k1")
+text = "Right"
+
+[node name="Button" type="Button" parent="VBoxContainer/Right"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("4_lh3my")
+text = "Cihuy"
+script = ExtResource("5_4e0k1")
+
+[node name="Jump" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 90
+
+[node name="Label" type="Label" parent="VBoxContainer/Jump"]
+layout_mode = 2
+theme = ExtResource("3_4e0k1")
+text = "Jump"
+
+[node name="Button" type="Button" parent="VBoxContainer/Jump"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("4_lh3my")
+text = "Cihuy"
+
+[node name="BackToSettings" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = 147.0
+offset_right = 4.0
+offset_bottom = 155.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_lh3my")
+text = "Back To Settings"
+script = ExtResource("5_4e0k1")

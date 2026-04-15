@@ -1,0 +1,108 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgw2i0jm5w0ia"]
+
+[ext_resource type="Theme" uid="uid://bhiq78t1nt66g" path="res://resources/themes/TextSubtitleMainMenu.tres" id="1_ixavk"]
+[ext_resource type="Theme" uid="uid://ckahaaabo44s0" path="res://resources/themes/ButtonMainMenu.tres" id="2_2rpv0"]
+[ext_resource type="Script" uid="uid://cx80olrjyot7p" path="res://scripts/mainmenu/button_sound.gd" id="3_w5dla"]
+
+[node name="CreditScreen" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = -126.0
+offset_right = 43.0
+offset_bottom = -94.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ixavk")
+text = "Developer"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.5
+offset_top = -70.0
+offset_right = 170.5
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 35
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_ixavk")
+text = "Rizal Abdurahman"
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_ixavk")
+text = "Rizal Abdurahman"
+
+[node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_ixavk")
+text = "Rizal Abdurahman"
+
+[node name="Label4" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_ixavk")
+text = "Rizal Abdurahman"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+theme = ExtResource("1_ixavk")
+text = "Rizal Abdurahman"
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+theme = ExtResource("1_ixavk")
+text = "Rizal Abdurahman"
+
+[node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+theme = ExtResource("1_ixavk")
+text = "Rizal Abdurahman"
+
+[node name="Label4" type="Label" parent="HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+theme = ExtResource("1_ixavk")
+text = "Rizal Abdurahman"
+
+[node name="BackFromCredit" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = 133.0
+offset_right = 4.0
+offset_bottom = 141.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_2rpv0")
+text = "Back To Menu"
+script = ExtResource("3_w5dla")

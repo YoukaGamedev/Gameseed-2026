@@ -1,0 +1,149 @@
+[gd_scene load_steps=7 format=3 uid="uid://cri86nh48n5lh"]
+
+[ext_resource type="Theme" uid="uid://dtiu0n6l6wa7q" path="res://resources/themes/TextTitleMainMenu.tres" id="1_nxavn"]
+[ext_resource type="Theme" uid="uid://bhiq78t1nt66g" path="res://resources/themes/TextSubtitleMainMenu.tres" id="2_wrw5x"]
+[ext_resource type="Theme" uid="uid://comarm1qqck5x" path="res://resources/themes/HsliderSettingScreen.tres" id="3_oc7jr"]
+[ext_resource type="Theme" uid="uid://ckahaaabo44s0" path="res://resources/themes/ButtonMainMenu.tres" id="4_lyq4t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g5rtw"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gyuvn"]
+bg_color = Color(0.21568628, 0.21568628, 0.21568628, 0.1764706)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[node name="PauseScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -487.0
+offset_top = -264.0
+offset_right = 494.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g5rtw")
+
+[node name="Pause" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 344.0
+offset_top = 71.0
+offset_right = -349.0
+offset_bottom = -69.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gyuvn")
+
+[node name="Label" type="Label" parent="Pause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -390.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_nxavn")
+theme_override_font_sizes/font_size = 50
+text = "Pause"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RealTime" type="Label" parent="Pause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 86.0
+offset_bottom = -390.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_nxavn")
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line" type="ColorRect" parent="Pause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 33.0
+offset_top = 123.0
+offset_right = -28.0
+offset_bottom = -382.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = 154.0
+offset_right = -19.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 2
+
+[node name="Sensitivity" type="VBoxContainer" parent="Pause/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Pause/VBoxContainer/Sensitivity"]
+layout_mode = 2
+theme = ExtResource("2_wrw5x")
+text = "Sensitivity"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Pause/VBoxContainer/Sensitivity"]
+layout_mode = 2
+theme = ExtResource("3_oc7jr")
+tick_count = 10
+ticks_position = 3
+
+[node name="Resume" type="Button" parent="Pause/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("4_lyq4t")
+text = "Resume
+"
+
+[node name="Settings" type="Button" parent="Pause/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("4_lyq4t")
+text = "Settings"
+
+[node name="MainMenu" type="Button" parent="Pause/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("4_lyq4t")
+text = "Main Menu
+"
+
+[node name="ExitGame" type="Button" parent="Pause/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("4_lyq4t")
+text = "Exit Game"

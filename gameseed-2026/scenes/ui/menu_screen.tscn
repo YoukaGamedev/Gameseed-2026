@@ -1,0 +1,125 @@
+[gd_scene load_steps=8 format=3 uid="uid://cncikkf3rso0o"]
+
+[ext_resource type="FontFile" uid="uid://cswspy0p4uftq" path="res://assets/fonts/ALBA____.TTF" id="1_u5qb7"]
+[ext_resource type="Theme" uid="uid://bhiq78t1nt66g" path="res://resources/themes/TextSubtitleMainMenu.tres" id="2_c4iww"]
+[ext_resource type="Theme" uid="uid://ckahaaabo44s0" path="res://resources/themes/ButtonMainMenu.tres" id="3_uyapm"]
+[ext_resource type="Script" uid="uid://cx80olrjyot7p" path="res://scripts/mainmenu/button_sound.gd" id="4_4i0jc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdnfp"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jkvw1"]
+
+[sub_resource type="Theme" id="Theme_fccp4"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 65
+Label/fonts/font = ExtResource("1_u5qb7")
+Label/styles/focus = SubResource("StyleBoxFlat_kdnfp")
+Label/styles/normal = SubResource("StyleBoxEmpty_jkvw1")
+
+[node name="MenuScreen" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -174.0
+offset_top = -170.5
+offset_right = 174.0
+offset_bottom = -67.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_fccp4")
+text = "JUDUL GAME"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Title"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -134.0
+offset_top = 30.0
+offset_right = 134.0
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_c4iww")
+text = "Subtitle Subtitle Subtitle"
+horizontal_alignment = 1
+
+[node name="Menu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -59.5
+offset_top = -275.0
+offset_right = 59.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 9
+
+[node name="Play" type="Button" parent="Menu"]
+layout_mode = 2
+theme = ExtResource("3_uyapm")
+text = "Play"
+script = ExtResource("4_4i0jc")
+
+[node name="Settings" type="Button" parent="Menu"]
+layout_mode = 2
+theme = ExtResource("3_uyapm")
+text = "Settings"
+script = ExtResource("4_4i0jc")
+
+[node name="Credit" type="Button" parent="Menu"]
+layout_mode = 2
+theme = ExtResource("3_uyapm")
+text = "Credit"
+script = ExtResource("4_4i0jc")
+
+[node name="Exit" type="Button" parent="Menu"]
+layout_mode = 2
+theme = ExtResource("3_uyapm")
+text = "Exit"
+script = ExtResource("4_4i0jc")
