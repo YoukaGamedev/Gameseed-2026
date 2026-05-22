@@ -1,0 +1,185 @@
+[gd_scene load_steps=14 format=3 uid="uid://882fwj11hm6p"]
+
+[ext_resource type="Script" uid="uid://1yg33848bj27" path="res://scripts/mainmenu/video_settings.gd" id="1_v0wr7"]
+[ext_resource type="Theme" uid="uid://wxeagwbylfk8" path="res://resources/themes/PanelMenu.tres" id="2_2lyqd"]
+[ext_resource type="Theme" uid="uid://dtiu0n6l6wa7q" path="res://resources/themes/TextTitleMainMenu.tres" id="2_cj6e7"]
+[ext_resource type="Theme" uid="uid://c01rxhyb4u6wy" path="res://resources/themes/TextLoadingScreen.tres" id="3_mcf1m"]
+[ext_resource type="Theme" uid="uid://dh2qrioxi5xpw" path="res://resources/themes/OptionButtonVideoSettings.tres" id="4_7lfmj"]
+[ext_resource type="Script" uid="uid://37cos1ohmwxk" path="res://scripts/mainmenu/option_button.gd" id="5_2lyqd"]
+[ext_resource type="Theme" uid="uid://y8gjx56r4xpq" path="res://resources/themes/CheckBoxSettingsScreen.tres" id="5_fsbdw"]
+[ext_resource type="Theme" uid="uid://comarm1qqck5x" path="res://resources/themes/HsliderSettingScreen.tres" id="6_2lyqd"]
+[ext_resource type="Script" uid="uid://bngph652gyxtn" path="res://scripts/mainmenu/check_box_sound.gd" id="6_7lfmj"]
+[ext_resource type="Theme" uid="uid://ckahaaabo44s0" path="res://resources/themes/ButtonMainMenu.tres" id="7_me4jo"]
+[ext_resource type="Script" uid="uid://cx80olrjyot7p" path="res://scripts/mainmenu/button_sound.gd" id="8_cj6e7"]
+[ext_resource type="Script" uid="uid://cni8ok2i7slng" path="res://scripts/mainmenu/h_slider_sound.gd" id="8_fsbdw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hdm5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+
+[node name="VideoSettings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v0wr7")
+
+[node name="Margin" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -487.0
+offset_top = -264.0
+offset_right = 494.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4hdm5")
+
+[node name="BG" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -487.0
+offset_top = -264.0
+offset_right = 494.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_2lyqd")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -78.0
+offset_top = 114.0
+offset_right = 78.0
+offset_bottom = 154.0
+grow_horizontal = 2
+theme = ExtResource("2_cj6e7")
+theme_override_font_sizes/font_size = 25
+text = "Video Settings"
+
+[node name="Panel" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 143.0
+offset_top = 175.0
+offset_right = -145.0
+offset_bottom = -162.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Mode" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Mode"]
+layout_mode = 2
+theme = ExtResource("3_mcf1m")
+text = "Mode"
+
+[node name="OptionButton" type="OptionButton" parent="Panel/Mode"]
+layout_mode = 2
+theme = ExtResource("4_7lfmj")
+alignment = 1
+script = ExtResource("5_2lyqd")
+
+[node name="VSync" type="HBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 790
+
+[node name="Label" type="Label" parent="Panel/VSync"]
+layout_mode = 2
+theme = ExtResource("3_mcf1m")
+text = "V-Sync"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/VSync"]
+layout_mode = 2
+theme = ExtResource("5_fsbdw")
+script = ExtResource("6_7lfmj")
+
+[node name="Borderless" type="HBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 760
+
+[node name="Label" type="Label" parent="Panel/Borderless"]
+layout_mode = 2
+theme = ExtResource("3_mcf1m")
+text = "Borderless"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Borderless"]
+layout_mode = 2
+theme = ExtResource("5_fsbdw")
+script = ExtResource("6_7lfmj")
+
+[node name="Brightness" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Brightness"]
+layout_mode = 2
+theme = ExtResource("3_mcf1m")
+text = "Brightness"
+
+[node name="HSlider" type="HSlider" parent="Panel/Brightness"]
+layout_mode = 2
+theme = ExtResource("6_2lyqd")
+script = ExtResource("8_fsbdw")
+
+[node name="Contrast" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Contrast"]
+layout_mode = 2
+theme = ExtResource("3_mcf1m")
+text = "Contrast"
+
+[node name="HSlider" type="HSlider" parent="Panel/Contrast"]
+layout_mode = 2
+theme = ExtResource("6_2lyqd")
+script = ExtResource("8_fsbdw")
+
+[node name="ApplyScreen" type="Button" parent="Panel"]
+layout_mode = 2
+theme = ExtResource("7_me4jo")
+text = "Apply Screen
+"
+script = ExtResource("8_cj6e7")
+
+[node name="BackToSettings1" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -72.0
+offset_top = -123.0
+offset_right = 72.0
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("7_me4jo")
+text = "Back To Settings"
+script = ExtResource("8_cj6e7")
+
+[connection signal="mouse_entered" from="Panel/Mode/OptionButton" to="Panel/Mode/OptionButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Panel/Mode/OptionButton" to="Panel/Mode/OptionButton" method="_on_mouse_exited"]
+[connection signal="value_changed" from="Panel/Contrast/HSlider" to="." method="_on_contrast_changed"]

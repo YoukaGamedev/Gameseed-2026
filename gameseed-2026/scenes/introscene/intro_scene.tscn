@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://dfg3sap1ydr2q"]
 
-[ext_resource type="VideoStream" uid="uid://c7yjcoadgakm" path="res://assets/videos/inrovideo.ogv" id="1_itrbx"]
 [ext_resource type="Script" uid="uid://cu3xe7gh5f0po" path="res://scripts/introscene/intro_scene.gd" id="1_kvfmx"]
+[ext_resource type="VideoStream" uid="uid://ctie1x6bd7kdl" path="res://assets/videos/IntroByuRice.ogv" id="2_kvfmx"]
 
 [node name="IntroScene" type="Control"]
 layout_mode = 3
@@ -24,7 +24,7 @@ offset_right = 7.111084
 offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
-stream = ExtResource("1_itrbx")
+stream = ExtResource("2_kvfmx")
 autoplay = true
 expand = true
 bus = &"Music"

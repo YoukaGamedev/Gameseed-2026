@@ -9,6 +9,8 @@ var waiting_for_input := false
 	"move_right": $VBoxContainer/Right/Button,
 	"move_backward": $VBoxContainer/Backward/Button,
 	"jump": $VBoxContainer/Jump/Button,
+	"sprint": $VBoxContainer/Sprint/Button,
+	"interact": $VBoxContainer/Interact/Button,
 }
 
 func _ready():
@@ -30,7 +32,7 @@ func _on_button_pressed(action_name):
 	buttons[action_name].text = "Press key..."
 
 
-func _input(event):
+func _unhandled_input(event):
 	if waiting_for_input and event is InputEventKey and event.pressed:
 		waiting_for_input = false
 		

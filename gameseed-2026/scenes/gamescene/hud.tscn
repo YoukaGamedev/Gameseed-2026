@@ -1,13 +1,54 @@
-[gd_scene load_steps=17 format=3 uid="uid://dw2ibko0uownm"]
+[gd_scene load_steps=39 format=3 uid="uid://dw2ibko0uownm"]
 
 [ext_resource type="Script" uid="uid://citnb11askdsk" path="res://scripts/gamescene/hud.gd" id="1_dhkqv"]
 [ext_resource type="PackedScene" uid="uid://cri86nh48n5lh" path="res://scenes/ui/pause_screen.tscn" id="2_2jn1r"]
 [ext_resource type="Script" uid="uid://b5o0edmyhnvxq" path="res://scripts/gamescene/configuration.gd" id="2_fyqoe"]
 [ext_resource type="FontFile" uid="uid://cswspy0p4uftq" path="res://assets/fonts/ALBA____.TTF" id="3_4dove"]
 [ext_resource type="PackedScene" uid="uid://bxx566q3w65t5" path="res://scenes/ui/setting_screen.tscn" id="4_4dove"]
+[ext_resource type="PackedScene" uid="uid://pckkm87r212s" path="res://scenes/gamescene/dialogue.tscn" id="4_qndkm"]
 [ext_resource type="PackedScene" uid="uid://cqsf74hrrh82f" path="res://scenes/ui/key_config_screen.tscn" id="5_fyqoe"]
 [ext_resource type="Script" uid="uid://cni8ok2i7slng" path="res://scripts/mainmenu/h_slider_sound.gd" id="5_wd3pv"]
 [ext_resource type="Script" uid="uid://cx80olrjyot7p" path="res://scripts/mainmenu/button_sound.gd" id="6_4vhv7"]
+[ext_resource type="PackedScene" uid="uid://882fwj11hm6p" path="res://scenes/ui/video_settings.tscn" id="9_4vhv7"]
+[ext_resource type="PackedScene" uid="uid://eufclmg5v7j8" path="res://scenes/ui/crosshair.tscn" id="10_8dmq1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukkvn"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ls1n2"]
+
+[sub_resource type="Theme" id="Theme_ipfat"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("3_4dove")
+Label/styles/focus = SubResource("StyleBoxFlat_ukkvn")
+Label/styles/normal = SubResource("StyleBoxEmpty_ls1n2")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k6ifi"]
 content_margin_left = 4.0
@@ -85,6 +126,44 @@ Label/fonts/font = ExtResource("3_4dove")
 Label/styles/focus = SubResource("StyleBoxFlat_165uv")
 Label/styles/normal = SubResource("StyleBoxEmpty_osv1o")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_itosn"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k6ifi"]
+
+[sub_resource type="Theme" id="Theme_8dmq1"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("3_4dove")
+Label/styles/focus = SubResource("StyleBoxFlat_itosn")
+Label/styles/normal = SubResource("StyleBoxEmpty_k6ifi")
+
 [sub_resource type="Theme" id="Theme_4dove"]
 resource_local_to_scene = true
 Label/colors/font_color = Color(1, 1, 1, 1)
@@ -115,6 +194,173 @@ Label/fonts/font = ExtResource("3_4dove")
 Label/styles/focus = SubResource("StyleBoxFlat_165uv")
 Label/styles/normal = SubResource("StyleBoxEmpty_osv1o")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tka2g"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_165uv"]
+
+[sub_resource type="Theme" id="Theme_4vhv7"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("3_4dove")
+Label/styles/focus = SubResource("StyleBoxFlat_tka2g")
+Label/styles/normal = SubResource("StyleBoxEmpty_165uv")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pgywc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0tj7q"]
+
+[sub_resource type="Theme" id="Theme_m2iq2"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("3_4dove")
+Label/styles/focus = SubResource("StyleBoxFlat_pgywc")
+Label/styles/normal = SubResource("StyleBoxEmpty_0tj7q")
+
+[sub_resource type="Theme" id="Theme_qndkm"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("3_4dove")
+Label/styles/focus = SubResource("StyleBoxFlat_itosn")
+Label/styles/normal = SubResource("StyleBoxEmpty_k6ifi")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kowbs"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cy1yy"]
+
+[sub_resource type="Theme" id="Theme_li7ol"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("3_4dove")
+Label/styles/focus = SubResource("StyleBoxFlat_kowbs")
+Label/styles/normal = SubResource("StyleBoxEmpty_cy1yy")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdnfp"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jkvw1"]
+
+[sub_resource type="Theme" id="Theme_d2s5h"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("3_4dove")
+Label/styles/focus = SubResource("StyleBoxFlat_kdnfp")
+Label/styles/normal = SubResource("StyleBoxEmpty_jkvw1")
+
 [node name="HUD" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -123,6 +369,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dhkqv")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crosshair" parent="UI" instance=ExtResource("10_8dmq1")]
+layout_mode = 1
+
+[node name="Text" parent="UI/Crosshair" index="1"]
+theme = SubResource("Theme_ipfat")
+
+[node name="Dialogue" parent="UI" instance=ExtResource("4_qndkm")]
+visible = false
+layout_mode = 1
 
 [node name="Configuration" type="Control" parent="."]
 layout_mode = 1
@@ -165,11 +429,14 @@ script = ExtResource("6_4vhv7")
 visible = false
 layout_mode = 1
 
+[node name="Label" parent="Configuration/SettingScreen" index="2"]
+theme = SubResource("Theme_8dmq1")
+
 [node name="KeyConfigScreen" parent="Configuration" instance=ExtResource("5_fyqoe")]
 visible = false
 layout_mode = 1
 
-[node name="Label" parent="Configuration/KeyConfigScreen" index="1"]
+[node name="Label" parent="Configuration/KeyConfigScreen" index="2"]
 theme = SubResource("Theme_4dove")
 
 [node name="Label" parent="Configuration/KeyConfigScreen/VBoxContainer/Forward" index="0"]
@@ -187,6 +454,34 @@ theme = SubResource("Theme_wd3pv")
 [node name="Label" parent="Configuration/KeyConfigScreen/VBoxContainer/Jump" index="0"]
 theme = SubResource("Theme_wd3pv")
 
+[node name="Label" parent="Configuration/KeyConfigScreen/VBoxContainer/Sprint" index="0"]
+theme = SubResource("Theme_4vhv7")
+
+[node name="Label" parent="Configuration/KeyConfigScreen/VBoxContainer/Interact" index="0"]
+theme = SubResource("Theme_m2iq2")
+
+[node name="VideoSettings" parent="Configuration" instance=ExtResource("9_4vhv7")]
+visible = false
+layout_mode = 1
+
+[node name="Label" parent="Configuration/VideoSettings" index="2"]
+theme = SubResource("Theme_qndkm")
+
+[node name="Label" parent="Configuration/VideoSettings/Panel/Mode" index="0"]
+theme = SubResource("Theme_li7ol")
+
+[node name="Label" parent="Configuration/VideoSettings/Panel/VSync" index="0"]
+theme = SubResource("Theme_li7ol")
+
+[node name="Label" parent="Configuration/VideoSettings/Panel/Borderless" index="0"]
+theme = SubResource("Theme_li7ol")
+
+[node name="Label" parent="Configuration/VideoSettings/Panel/Brightness" index="0"]
+theme = SubResource("Theme_li7ol")
+
+[node name="Label" parent="Configuration/VideoSettings/Panel/Contrast" index="0"]
+theme = SubResource("Theme_d2s5h")
+
 [node name="FadeLayer" type="ColorRect" parent="."]
 visible = false
 layout_mode = 1
@@ -201,10 +496,14 @@ color = Color(0, 0, 0, 1)
 [connection signal="pressed" from="Configuration/PauseScreen/Pause/VBoxContainer/Settings" to="Configuration" method="_on_settings_pressed"]
 [connection signal="pressed" from="Configuration/PauseScreen/Pause/VBoxContainer/MainMenu" to="Configuration" method="_on_main_menu_pressed"]
 [connection signal="pressed" from="Configuration/PauseScreen/Pause/VBoxContainer/ExitGame" to="Configuration" method="_on_exit_game_pressed"]
-[connection signal="pressed" from="Configuration/SettingScreen/Options/KeyConfig/Button" to="Configuration" method="_on_button_pressed"]
+[connection signal="pressed" from="Configuration/SettingScreen/Options/ToOtherSettings/KeyConfig" to="Configuration" method="_on_key_config_pressed"]
+[connection signal="pressed" from="Configuration/SettingScreen/Options/ToOtherSettings/VideoSettings" to="Configuration" method="_on_video_settings_pressed"]
 [connection signal="pressed" from="Configuration/SettingScreen/BackToMenu" to="Configuration" method="_on_back_to_menu_pressed"]
 [connection signal="pressed" from="Configuration/KeyConfigScreen/BackToSettings" to="Configuration" method="_on_back_to_settings_pressed"]
+[connection signal="pressed" from="Configuration/VideoSettings/BackToSettings1" to="Configuration" method="_on_back_to_settings_1_pressed"]
 
+[editable path="UI/Crosshair"]
 [editable path="Configuration/PauseScreen"]
 [editable path="Configuration/SettingScreen"]
 [editable path="Configuration/KeyConfigScreen"]
+[editable path="Configuration/VideoSettings"]

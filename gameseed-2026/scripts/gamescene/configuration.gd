@@ -4,6 +4,7 @@ extends Control
 @onready var pause: Control = $PauseScreen
 @onready var settings: Control = $SettingScreen
 @onready var keyconfig: Control = $KeyConfigScreen
+@onready var video_settings: Control = $VideoSettings
 @onready var real_time: Label = $PauseScreen/Pause/RealTime
 @onready var resumeButton: Button = $PauseScreen/Pause/VBoxContainer/Resume
 @onready var settingsButton: Button = $PauseScreen/Pause/VBoxContainer/Settings
@@ -18,10 +19,12 @@ func _ready():
 	
 	settings.visible = true
 	keyconfig.visible = true
+	video_settings.visible = true
 	
 	# posisi awal
 	settings.position = Vector2(w, 0)
 	keyconfig.position = Vector2(0, h)
+	video_settings.position = Vector2(0, h)
 
 func _process(delta):
 	update_real_time()
@@ -31,9 +34,8 @@ func update_real_time():
 	
 	var hour = str(time.hour).pad_zeros(2)
 	var minute = str(time.minute).pad_zeros(2)
-	var second = str(time.second).pad_zeros(2)
 	
-	real_time.text = hour + ":" + minute + ":" + second
+	real_time.text = hour + ":" + minute
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"): # ESC default
@@ -45,6 +47,8 @@ func _input(event):
 
 func pause_game():
 	get_tree().paused = true
+	
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
 	pause.visible = true
 	
@@ -75,6 +79,8 @@ func resume_game():
 	
 	pause.visible = false
 	get_tree().paused = false
+	
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 # =========================
 # ⚙️ SETTINGS
@@ -87,6 +93,18 @@ func open_settings():
 	
 	t.tween_property(pause, "position:x", -w, 0.4)
 	t.parallel().tween_property(settings, "position:x", 0, 0.4)
+
+func open_video_settings():
+	var h = get_viewport_rect().size.y
+	
+	var t = create_tween()
+	t.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	
+	# settings naik ke atas
+	t.tween_property(settings, "position:y", -h, 0.4)
+	
+	# video settings naik dari bawah
+	t.parallel().tween_property(video_settings, "position:y", 0, 0.4)
 
 func open_keyconfig():
 	var h = get_viewport_rect().size.y
@@ -111,6 +129,18 @@ func back_to_settings():
 	
 	# keyconfig turun ke bawah
 	t.parallel().tween_property(keyconfig, "position:y", h, 0.4)
+
+func back_from_video_settings():
+	var h = get_viewport_rect().size.y
+	
+	var t = create_tween()
+	t.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	
+	# settings turun dari atas ke tengah
+	t.tween_property(settings, "position:y", 0, 0.4)
+	
+	# video settings turun ke bawah
+	t.parallel().tween_property(video_settings, "position:y", h, 0.4)
 
 func back_to_pause():
 	var w = get_viewport_rect().size.x
@@ -149,5 +179,14 @@ func _on_back_to_menu_pressed() -> void:
 func _on_back_to_settings_pressed() -> void:
 	back_to_settings()
 
-func _on_button_pressed() -> void:
+
+func _on_key_config_pressed() -> void:
 	open_keyconfig()
+
+
+func _on_video_settings_pressed() -> void:
+	open_video_settings()
+
+
+func _on_back_to_settings_1_pressed() -> void:
+	back_from_video_settings()

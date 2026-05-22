@@ -1,0 +1,114 @@
+[gd_scene load_steps=8 format=3 uid="uid://duoukycjn8sef"]
+
+[ext_resource type="Script" uid="uid://b58b1pcp64nvt" path="res://scripts/interactables/door.gd" id="1_fnoyy"]
+[ext_resource type="Shader" uid="uid://bdifsttcok4o3" path="res://resources/shaders/stylized.gdshader" id="2_xetrc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ummnm"]
+render_priority = 0
+shader = ExtResource("2_xetrc")
+shader_parameter/albedo_color = Color(0.5583004, 0.34078556, 9.62615e-08, 1)
+shader_parameter/albedo_affect = 0.0
+shader_parameter/use_stepped = true
+shader_parameter/steps = 3.0
+shader_parameter/step_smoothness = 0.3
+shader_parameter/shadow_tint = Color(0, 0, 0, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 2.0
+shader_parameter/rim_smoothness = 0.2
+shader_parameter/rim_mask_shadow = 1.0
+shader_parameter/rim_blend = 1.0
+shader_parameter/use_pattern = true
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="Animation" id="Animation_6ljra"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fliper:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0vis7"]
+resource_name = "close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fliper:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ci76a"]
+resource_name = "open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fliper:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -1.5707964, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ummnm"]
+_data = {
+&"RESET": SubResource("Animation_6ljra"),
+&"close": SubResource("Animation_0vis7"),
+&"open": SubResource("Animation_ci76a")
+}
+
+[node name="Door" type="Node3D"]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 0, 0, 0)
+script = ExtResource("1_fnoyy")
+
+[node name="EdgeDoor" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="EdgeDoor"]
+size = Vector3(1.1, 1.7, 0.2)
+material = SubResource("ShaderMaterial_ummnm")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="EdgeDoor"]
+operation = 2
+size = Vector3(1, 1.6, 0.3)
+
+[node name="Fliper" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49818426, 0, 0)
+
+[node name="TheDoor" type="CSGCombiner3D" parent="Fliper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5289173, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Fliper/TheDoor"]
+size = Vector3(1, 1.6, 0.1)
+material = SubResource("ShaderMaterial_ummnm")
+
+[node name="DoorAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ummnm")
+}

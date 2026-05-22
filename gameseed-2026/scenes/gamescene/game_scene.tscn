@@ -1,14 +1,485 @@
-[gd_scene load_steps=3 format=3 uid="uid://dejpfoiay6yaq"]
+[gd_scene load_steps=43 format=3 uid="uid://dejpfoiay6yaq"]
 
 [ext_resource type="PackedScene" uid="uid://dw2ibko0uownm" path="res://scenes/gamescene/hud.tscn" id="1_468fp"]
+[ext_resource type="Script" uid="uid://cd2rywhb5sq5v" path="res://scripts/gamescene/game_scene.gd" id="1_cm56m"]
+[ext_resource type="Script" uid="uid://vda41fjkwbia" path="res://scripts/gamescene/pause_screen.gd" id="2_58dw8"]
+[ext_resource type="FontFile" uid="uid://cswspy0p4uftq" path="res://assets/fonts/ALBA____.TTF" id="2_h1fbb"]
+[ext_resource type="PackedScene" uid="uid://bmao5px44yma0" path="res://scenes/player/player.tscn" id="4_vlwck"]
+[ext_resource type="Environment" uid="uid://cp8j7ycq8u84a" path="res://resources/environments/game_scene.tres" id="5_2tpdp"]
+[ext_resource type="Script" uid="uid://duque682vnfsr" path="res://scripts/gamescene/world_environment.gd" id="6_8foos"]
+[ext_resource type="Texture2D" uid="uid://cnqcpd7svvdts" path="res://assets/textures/albedo/green-grass-texture.jpg" id="8_2tpdp"]
+[ext_resource type="Texture2D" uid="uid://bsydkttae5bun" path="res://assets/textures/normalmaps/Wild_Grass_sfknaeoa_1K_Normal.jpg" id="8_8foos"]
+[ext_resource type="Texture2D" uid="uid://cejew44u7jflc" path="res://assets/textures/roughness/Wild_Grass_sfknaeoa_1K_Roughness.jpg" id="9_2tpdp"]
+[ext_resource type="PackedScene" uid="uid://cysar5sslb0qe" path="res://scenes/gamescene/dialogue_trigger_area.tscn" id="11_2tpdp"]
+[ext_resource type="PackedScene" uid="uid://by2trkci6d7vr" path="res://scenes/gamescene/lever_puzzle.tscn" id="12_vxwvt"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_md1ts"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdnfp"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jkvw1"]
+
+[sub_resource type="Theme" id="Theme_ohupj"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("2_h1fbb")
+Label/styles/focus = SubResource("StyleBoxFlat_kdnfp")
+Label/styles/normal = SubResource("StyleBoxEmpty_jkvw1")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k6ifi"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q46p7"]
+
+[sub_resource type="Theme" id="Theme_58dw8"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("2_h1fbb")
+Label/styles/focus = SubResource("StyleBoxFlat_k6ifi")
+Label/styles/normal = SubResource("StyleBoxEmpty_q46p7")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_165uv"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_osv1o"]
+
+[sub_resource type="Theme" id="Theme_pgywc"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("2_h1fbb")
+Label/styles/focus = SubResource("StyleBoxFlat_165uv")
+Label/styles/normal = SubResource("StyleBoxEmpty_osv1o")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_itosn"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k6ifi"]
+
+[sub_resource type="Theme" id="Theme_0tj7q"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("2_h1fbb")
+Label/styles/focus = SubResource("StyleBoxFlat_itosn")
+Label/styles/normal = SubResource("StyleBoxEmpty_k6ifi")
+
+[sub_resource type="Theme" id="Theme_cm56m"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("2_h1fbb")
+Label/styles/focus = SubResource("StyleBoxFlat_k6ifi")
+Label/styles/normal = SubResource("StyleBoxEmpty_q46p7")
+
+[sub_resource type="Theme" id="Theme_xp4f2"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("2_h1fbb")
+Label/styles/focus = SubResource("StyleBoxFlat_165uv")
+Label/styles/normal = SubResource("StyleBoxEmpty_osv1o")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_781sm"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_weddm"]
+
+[sub_resource type="Theme" id="Theme_vxwvt"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("2_h1fbb")
+Label/styles/focus = SubResource("StyleBoxFlat_781sm")
+Label/styles/normal = SubResource("StyleBoxEmpty_weddm")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pgywc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0tj7q"]
+
+[sub_resource type="Theme" id="Theme_8ljcs"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("2_h1fbb")
+Label/styles/focus = SubResource("StyleBoxFlat_pgywc")
+Label/styles/normal = SubResource("StyleBoxEmpty_0tj7q")
+
+[sub_resource type="Theme" id="Theme_8foos"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("2_h1fbb")
+Label/styles/focus = SubResource("StyleBoxFlat_itosn")
+Label/styles/normal = SubResource("StyleBoxEmpty_k6ifi")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kowbs"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cy1yy"]
+
+[sub_resource type="Theme" id="Theme_2tpdp"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("2_h1fbb")
+Label/styles/focus = SubResource("StyleBoxFlat_kowbs")
+Label/styles/normal = SubResource("StyleBoxEmpty_cy1yy")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vxwvt"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ljcs"]
+
+[sub_resource type="Theme" id="Theme_781sm"]
+resource_local_to_scene = true
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("2_h1fbb")
+Label/styles/focus = SubResource("StyleBoxFlat_vxwvt")
+Label/styles/normal = SubResource("StyleBoxEmpty_8ljcs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlwck"]
+albedo_texture = ExtResource("8_2tpdp")
+albedo_texture_force_srgb = true
+roughness = 0.2
+roughness_texture = ExtResource("9_2tpdp")
+normal_enabled = true
+normal_texture = ExtResource("8_8foos")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+texture_filter = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_h1fbb"]
+material = SubResource("StandardMaterial3D_vlwck")
+size = Vector3(100, 1, 100)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vlwck"]
+points = PackedVector3Array(50.78371, 1.8809524, 50.78371, -50.78371, -1.2936506, -50.78371, -50.78371, 1.8809524, -50.78371, 50.78371, -1.2936506, -50.78371, -50.78371, -1.2936506, 50.78371, -50.78371, 1.8809524, 50.78371, 50.78371, 1.8809524, -50.78371, 50.78371, -1.2936506, 50.78371)
 
 [node name="GameScene" type="Node3D"]
+script = ExtResource("1_cm56m")
 
 [node name="HUD" parent="." instance=ExtResource("1_468fp")]
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Text" parent="HUD/UI/Crosshair" index="1"]
+theme = SubResource("Theme_ohupj")
+
+[node name="PauseScreen" parent="HUD/Configuration" index="0"]
+script = ExtResource("2_58dw8")
+
+[node name="Label" parent="HUD/Configuration/PauseScreen/Pause" index="0"]
+theme = SubResource("Theme_58dw8")
+
+[node name="RealTime" parent="HUD/Configuration/PauseScreen/Pause" index="1"]
+theme = SubResource("Theme_58dw8")
+
+[node name="Label" parent="HUD/Configuration/PauseScreen/Pause/VBoxContainer/Sensitivity" index="0"]
+theme = SubResource("Theme_pgywc")
+
+[node name="Label" parent="HUD/Configuration/SettingScreen" index="2"]
+theme = SubResource("Theme_0tj7q")
+
+[node name="Label" parent="HUD/Configuration/KeyConfigScreen" index="2"]
+theme = SubResource("Theme_cm56m")
+
+[node name="Label" parent="HUD/Configuration/KeyConfigScreen/VBoxContainer/Forward" index="0"]
+theme = SubResource("Theme_xp4f2")
+
+[node name="Label" parent="HUD/Configuration/KeyConfigScreen/VBoxContainer/Left" index="0"]
+theme = SubResource("Theme_xp4f2")
+
+[node name="Label" parent="HUD/Configuration/KeyConfigScreen/VBoxContainer/Backward" index="0"]
+theme = SubResource("Theme_xp4f2")
+
+[node name="Label" parent="HUD/Configuration/KeyConfigScreen/VBoxContainer/Right" index="0"]
+theme = SubResource("Theme_xp4f2")
+
+[node name="Label" parent="HUD/Configuration/KeyConfigScreen/VBoxContainer/Jump" index="0"]
+theme = SubResource("Theme_xp4f2")
+
+[node name="Label" parent="HUD/Configuration/KeyConfigScreen/VBoxContainer/Sprint" index="0"]
+theme = SubResource("Theme_vxwvt")
+
+[node name="Label" parent="HUD/Configuration/KeyConfigScreen/VBoxContainer/Interact" index="0"]
+theme = SubResource("Theme_8ljcs")
+
+[node name="Label" parent="HUD/Configuration/VideoSettings" index="2"]
+theme = SubResource("Theme_8foos")
+
+[node name="Label" parent="HUD/Configuration/VideoSettings/Panel/Mode" index="0"]
+theme = SubResource("Theme_2tpdp")
+
+[node name="Label" parent="HUD/Configuration/VideoSettings/Panel/VSync" index="0"]
+theme = SubResource("Theme_2tpdp")
+
+[node name="Label" parent="HUD/Configuration/VideoSettings/Panel/Borderless" index="0"]
+theme = SubResource("Theme_2tpdp")
+
+[node name="Label" parent="HUD/Configuration/VideoSettings/Panel/Brightness" index="0"]
+theme = SubResource("Theme_2tpdp")
+
+[node name="Label" parent="HUD/Configuration/VideoSettings/Panel/Contrast" index="0"]
+theme = SubResource("Theme_781sm")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+process_mode = 1
+environment = ExtResource("5_2tpdp")
+script = ExtResource("6_8foos")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 0.2
+shadow_enabled = true
+shadow_opacity = 0.7
+
+[node name="Player" parent="." instance=ExtResource("4_vlwck")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 4.644581, -4.7683716e-07)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("BoxMesh_md1ts")
+mesh = SubResource("BoxMesh_h1fbb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_vlwck")
+
+[node name="DialogueTriggerArea" parent="." instance=ExtResource("11_2tpdp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8167126, -11.575082)
+dialogue_id = "intro"
+use_interact = false
+
+[node name="LeverPuzzle" parent="." instance=ExtResource("12_vxwvt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6088152, -33.852234)
+
+[connection signal="value_changed" from="HUD/Configuration/PauseScreen/Pause/VBoxContainer/Sensitivity/HSlider" to="HUD/Configuration/PauseScreen" method="_on_h_slider_value_changed"]
+
+[editable path="HUD"]
+[editable path="HUD/UI/Crosshair"]
+[editable path="HUD/Configuration/PauseScreen"]
+[editable path="HUD/Configuration/SettingScreen"]
+[editable path="HUD/Configuration/KeyConfigScreen"]
+[editable path="HUD/Configuration/VideoSettings"]

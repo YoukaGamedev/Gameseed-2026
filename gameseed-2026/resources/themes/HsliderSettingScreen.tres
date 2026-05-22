@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=6 format=3 uid="uid://comarm1qqck5x"]
 
-[ext_resource type="Texture2D" uid="uid://cbxixtjktaes0" path="res://assets/ui/hslidergrabwhite1.png" id="1_5d8gi"]
+[ext_resource type="Texture2D" uid="uid://b8vqdf8lho58p" path="res://assets/ui/hslidergrabwhite.png" id="1_5d8gi"]
 [ext_resource type="Texture2D" uid="uid://v1lgboqbdejk" path="res://assets/ui/hslidertickwhite (2).png" id="2_mquic"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_itosn"]

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cb7i2qxb0mjc4"]
+
+[ext_resource type="Script" uid="uid://cbpbviyn4ucm3" path="res://scripts/gamescene/interaction_marker.gd" id="1_5j4q0"]
+[ext_resource type="Texture2D" uid="uid://b8vqdf8lho58p" path="res://assets/ui/hslidergrabwhite.png" id="2_eo7ti"]
+
+[node name="InteractionMarker" type="Node3D"]
+script = ExtResource("1_5j4q0")
+
+[node name="Dot" type="Sprite3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+billboard = 1
+texture = ExtResource("2_eo7ti")
+
+[node name="Text" type="Label3D" parent="."]
+billboard = 1
+font_size = 20
+outline_size = 5

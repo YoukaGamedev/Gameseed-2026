@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3 uid="uid://bmao5px44yma0"]
+
+[ext_resource type="Script" uid="uid://cskmtv5kot0ol" path="res://scripts/player/player.gd" id="1_8afob"]
+[ext_resource type="Shader" uid="uid://bdifsttcok4o3" path="res://resources/shaders/stylized.gdshader" id="2_dovo2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gmlin"]
+render_priority = 0
+shader = ExtResource("2_dovo2")
+shader_parameter/albedo_color = Color(0.42708978, 0.18163225, 0.15387192, 1)
+shader_parameter/albedo_affect = 0.0
+shader_parameter/use_stepped = true
+shader_parameter/steps = 3.0
+shader_parameter/step_smoothness = 0.3
+shader_parameter/shadow_tint = Color(0, 0, 0, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 2.0
+shader_parameter/rim_smoothness = 0.2
+shader_parameter/rim_mask_shadow = 1.0
+shader_parameter/rim_blend = 1.0
+shader_parameter/use_pattern = true
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dovo2"]
+material = SubResource("ShaderMaterial_gmlin")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gmlin"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_8afob")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_dovo2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_gmlin")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5500866, -0.5389613)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+keep_aspect = 0
+
+[node name="AudioListener3D" type="AudioListener3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13349044, 0.5389613)
+current = true
+
+[node name="Raycast" type="RayCast3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -4, 0)
+debug_shape_thickness = 5

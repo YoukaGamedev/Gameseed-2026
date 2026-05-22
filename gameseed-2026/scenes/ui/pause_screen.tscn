@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://cri86nh48n5lh"]
+[gd_scene load_steps=8 format=3 uid="uid://cri86nh48n5lh"]
 
 [ext_resource type="Theme" uid="uid://dtiu0n6l6wa7q" path="res://resources/themes/TextTitleMainMenu.tres" id="1_nxavn"]
+[ext_resource type="Texture2D" uid="uid://dscfxbge71hlj" path="res://assets/borders/—Pngtree—white border_5637901.png" id="1_wrw5x"]
 [ext_resource type="Theme" uid="uid://bhiq78t1nt66g" path="res://resources/themes/TextSubtitleMainMenu.tres" id="2_wrw5x"]
 [ext_resource type="Theme" uid="uid://comarm1qqck5x" path="res://resources/themes/HsliderSettingScreen.tres" id="3_oc7jr"]
 [ext_resource type="Theme" uid="uid://ckahaaabo44s0" path="res://resources/themes/ButtonMainMenu.tres" id="4_lyq4t"]
@@ -12,13 +13,13 @@ border_width_top = 2
 border_width_right = 3
 border_width_bottom = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gyuvn"]
-bg_color = Color(0.21568628, 0.21568628, 0.21568628, 0.1764706)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oc7jr"]
+texture = ExtResource("1_wrw5x")
+expand_margin_left = 32.0
+expand_margin_top = 200.0
+expand_margin_right = 40.0
+expand_margin_bottom = 200.0
+modulate_color = Color(1, 0.627451, 0.18039216, 1)
 
 [node name="PauseScreen" type="Control"]
 layout_mode = 3
@@ -55,7 +56,7 @@ offset_right = -349.0
 offset_bottom = -69.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_gyuvn")
+theme_override_styles/panel = SubResource("StyleBoxTexture_oc7jr")
 
 [node name="Label" type="Label" parent="Pause"]
 layout_mode = 1

@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://cysar5sslb0qe"]
+
+[ext_resource type="Script" uid="uid://ceh5o40ttints" path="res://scripts/gamescene/dialogue_trigger_area.gd" id="1_wn4ov"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wn4ov"]
+top_radius = 2.0
+bottom_radius = 2.0
+height = 4.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_h1o75"]
+points = PackedVector3Array(0.3680753, -1.9648811, -1.9648811, 0.3680753, 1.9648811, 1.9648811, 0.6134863, 1.9636451, 1.902137, -0.36815998, 1.9648685, -1.9648685, -1.9648633, -1.9652468, 0.3681952, 1.9648609, -1.9653312, 0.36821103, 1.8340319, 1.9566956, -0.7944766, -1.9648633, 1.9652468, 0.3681952, -0.36815998, -1.9648685, 1.9648685, -1.583484, -1.9494789, -1.2182335, -1.2182491, 1.9494762, 1.5834724, 1.8340319, 1.9566956, 0.7944766, 1.2181938, -1.9495268, 1.5835135, -1.8340467, 1.9566185, -0.79444534, 1.7077055, -1.9519734, -1.0363649, 1.0365611, 1.9517473, -1.7075878, -1.583484, -1.9494789, 1.2182335, -1.0366249, -1.9517035, -1.7075496, -1.2182491, 1.9494762, -1.5834724, -1.9648633, -1.9652468, -0.3681952, 0.3680753, -1.9648811, 1.9648811, 1.9648609, 1.9653312, -0.36821103, 1.2857875, 1.9594767, 1.5306014, -0.36815998, 1.9648685, 1.9648685, 1.2857875, -1.9594767, -1.5306014, 1.7077055, -1.9519734, 1.0363649, -1.0366249, -1.9517035, 1.7075496, -1.7075608, 1.9517086, 1.0366063, 1.9648609, -1.9653312, -0.36821103, 0.3680753, 1.9648811, -1.9648811, -0.36815998, -1.9648685, -1.9648685, 1.583591, 1.9492478, -1.2180891)
+
+[node name="DialogueTriggerArea" type="Area3D"]
+script = ExtResource("1_wn4ov")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("CylinderMesh_wn4ov")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_h1o75")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,275 @@
+[gd_scene load_steps=27 format=4 uid="uid://by2trkci6d7vr"]
+
+[ext_resource type="PackedScene" uid="uid://b8bqhjh0torjx" path="res://scenes/interactables/lever.tscn" id="1_gta8d"]
+[ext_resource type="Script" uid="uid://du6hgv7c55t5f" path="res://scripts/gamescene/lever_puzzle.gd" id="1_yikjw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gta8d"]
+resource_name = "Blue"
+cull_mode = 2
+albedo_color = Color(0.58592254, 0, 0.09733715, 1)
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_e0un4"]
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAwABAAQABQACAAMABQAAAAIABgADAAQABgAFAAMABwAEAAEABwAGAAQAAAAHAAEACAAFAAYACQAHAAAACgAAAAUACQAAAAoACgAFAAgACwAHAAkACwAJAAoACwAGAAcACwAKAAgACAAGAAsA"),
+"name": "Blue",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("///nG///AAAAAP////8AAP///////wAA/////wAAAAAAAP//AAAAAP//5xsAAAAAAADnGwAAAAAAAOcb//8AABfkAADnGwAA5xsAABfkAAAX5AAAF+QAAOcbAADnGwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_yikjw"]
+resource_name = "BlueLeverWB_Cube_003"
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"attribute_data": PackedByteArray("+Wb/P/+fAAD/n/8/+WYAAPlm/3//n/8//5//f/lm/z/5Zv+//5//f/+f/7/5Zv9/+Wb///+f/7//n///+Wb/v/+f/3//3/8//9//f/+f/z/5JgV5/x//P/km+Ub/H/9/BVkFef8f/3/5JgV5/1//fwVZ+Ub5Zv9/BVkFeflm/z/5JvlG/1//PwVZ+Ub/H/8/+SYFeQVZ+UYFWQV5+Sb5Rg=="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUA"),
+"material": SubResource("StandardMaterial3D_gta8d"),
+"name": "Blue",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("///nG////78AAP//////v/////////+/AADnG////7///+cbAABU1f///////1TV/////wAAVNX//+cb//9U1QAA5xsAAP///////wAA//8AAP//AAD/////5xsAAP//AADnG///VNUAAP//AABU1QAA/////1TVAADnGwAAVNX/////AAD//wAA////////AAD//wAA/////////////+cbAADnG/zFAADnG////MXnGwAAF+T8xQAA5xsAAPzFF+QAAOcb/98AAOcbAAD/3+cbAADnG//f///nGwAA/98X5AAAF+T8xf//5xsAAPzFF+QAAOcb/MX//+cb///8xecbAAAX5P+f///nG////58X5AAAF+T/nwAA5xv///+f5xsAAOcb/78X5AAAF+T/vxfkAADnG/+/5xsAABfk/7//////////////////////qiqqKqoqqiqqKqoqqiqqKv+//7//v/+//7//v/+//79U1VTVVNVU1VTVVNVU1VTV/3//v/9//7//f/+//3//v/45/pz+Of6c/jn+nP45/pwAAP9/AAD/fwAA/38AAP9//xwBRv8cAUb/HAFG/xwBRgAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_e0un4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yikjw"]
+resource_name = "Blue"
+cull_mode = 2
+albedo_color = Color(0.4315605, 0.2618884, 0, 1)
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ybkmk"]
+resource_name = "BlueLeverWB_Cube_003"
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"attribute_data": PackedByteArray("+Wb/P/+fAAD/n/8/+WYAAPlm/3//n/8//5//f/lm/z/5Zv+//5//f/+f/7/5Zv9/+Wb///+f/7//n///+Wb/v/+f/3//3/8//9//f/+f/z/5JgV5/x//P/km+Ub/H/9/BVkFef8f/3/5JgV5/1//fwVZ+Ub5Zv9/BVkFeflm/z/5JvlG/1//PwVZ+Ub/H/8/+SYFeQVZ+UYFWQV5+Sb5Rg=="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUA"),
+"material": SubResource("StandardMaterial3D_yikjw"),
+"name": "Blue",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("///nG////78AAP//////v/////////+/AADnG////7///+cbAABU1f///////1TV/////wAAVNX//+cb//9U1QAA5xsAAP///////wAA//8AAP//AAD/////5xsAAP//AADnG///VNUAAP//AABU1QAA/////1TVAADnGwAAVNX/////AAD//wAA////////AAD//wAA/////////////+cbAADnG/zFAADnG////MXnGwAAF+T8xQAA5xsAAPzFF+QAAOcb/98AAOcbAAD/3+cbAADnG//f///nGwAA/98X5AAAF+T8xf//5xsAAPzFF+QAAOcb/MX//+cb///8xecbAAAX5P+f///nG////58X5AAAF+T/nwAA5xv///+f5xsAAOcb/78X5AAAF+T/vxfkAADnG/+/5xsAABfk/7//////////////////////qiqqKqoqqiqqKqoqqiqqKv+//7//v/+//7//v/+//79U1VTVVNVU1VTVVNVU1VTV/3//v/9//7//f/+//3//v/45/pz+Of6c/jn+nP45/pwAAP9/AAD/fwAA/38AAP9//xwBRv8cAUb/HAFG/xwBRgAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_e0un4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fv43g"]
+resource_name = "Blue"
+cull_mode = 2
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ubwb7"]
+resource_name = "BlueLeverWB_Cube_003"
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"attribute_data": PackedByteArray("+Wb/P/+fAAD/n/8/+WYAAPlm/3//n/8//5//f/lm/z/5Zv+//5//f/+f/7/5Zv9/+Wb///+f/7//n///+Wb/v/+f/3//3/8//9//f/+f/z/5JgV5/x//P/km+Ub/H/9/BVkFef8f/3/5JgV5/1//fwVZ+Ub5Zv9/BVkFeflm/z/5JvlG/1//PwVZ+Ub/H/8/+SYFeQVZ+UYFWQV5+Sb5Rg=="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUA"),
+"material": SubResource("StandardMaterial3D_fv43g"),
+"name": "Blue",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("///nG////78AAP//////v/////////+/AADnG////7///+cbAABU1f///////1TV/////wAAVNX//+cb//9U1QAA5xsAAP///////wAA//8AAP//AAD/////5xsAAP//AADnG///VNUAAP//AABU1QAA/////1TVAADnGwAAVNX/////AAD//wAA////////AAD//wAA/////////////+cbAADnG/zFAADnG////MXnGwAAF+T8xQAA5xsAAPzFF+QAAOcb/98AAOcbAAD/3+cbAADnG//f///nGwAA/98X5AAAF+T8xf//5xsAAPzFF+QAAOcb/MX//+cb///8xecbAAAX5P+f///nG////58X5AAAF+T/nwAA5xv///+f5xsAAOcb/78X5AAAF+T/vxfkAADnG/+/5xsAABfk/7//////////////////////qiqqKqoqqiqqKqoqqiqqKv+//7//v/+//7//v/+//79U1VTVVNVU1VTVVNVU1VTV/3//v/9//7//f/+//3//v/45/pz+Of6c/jn+nP45/pwAAP9/AAD/fwAA/38AAP9//xwBRv8cAUb/HAFG/xwBRgAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_e0un4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3u3m"]
+albedo_color = Color(0, 0.87177026, 0.4544167, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gta8d"]
+material = SubResource("StandardMaterial3D_r3u3m")
+size = Vector3(4, 4, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yikjw"]
+points = PackedVector3Array(-1.9122319, -1.9122317, -0.5, 1.8524749, 1.8524747, 0.5, 1.8524749, -1.8524747, 0.5, 1.9122319, 1.9122317, -0.5, -1.8524749, 1.8524747, 0.5, 1.9122319, -1.9122317, -0.5, -1.9122319, 1.9122317, -0.5, -1.8524749, -1.8524747, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0e72j"]
+albedo_color = Color(0.05316986, 2.9648543e-05, 0.2111851, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fv43g"]
+material = SubResource("StandardMaterial3D_0e72j")
+size = Vector3(10, 4, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ybkmk"]
+points = PackedVector3Array(-5.077377, -2.079365, -0.57936513, 4.787241, 1.9297053, 0.5, 5.077377, 2.047619, -0.57936513, 5.077377, -2.079365, -0.57936513, -5.077377, 2.047619, -0.57936513, -4.787241, -1.9614512, 0.5, 4.787241, -1.9614512, 0.5, -4.787241, 1.9297053, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_keuoq"]
+albedo_color = Color(0.05316986, 2.9648543e-05, 0.2111851, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ubwb7"]
+material = SubResource("StandardMaterial3D_keuoq")
+size = Vector3(4, 4, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0e72j"]
+points = PackedVector3Array(-1.9122319, -1.9122317, -0.5, 1.8524749, 1.8524747, 0.5, 1.8524749, -1.8524747, 0.5, 1.9122319, 1.9122317, -0.5, -1.8524749, 1.8524747, 0.5, 1.9122319, -1.9122317, -0.5, -1.9122319, 1.9122317, -0.5, -1.8524749, -1.8524747, 0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_keuoq"]
+points = PackedVector3Array(-1.9122319, -1.9122317, -0.5, 1.8524749, 1.8524747, 0.5, 1.8524749, -1.8524747, 0.5, 1.9122319, 1.9122317, -0.5, -1.8524749, 1.8524747, 0.5, 1.9122319, -1.9122317, -0.5, -1.9122319, 1.9122317, -0.5, -1.8524749, -1.8524747, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gk2a1"]
+albedo_color = Color(0.05316986, 2.9648543e-05, 0.2111851, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gk2a1"]
+material = SubResource("StandardMaterial3D_gk2a1")
+size = Vector3(10, 10, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_m02fv"]
+points = PackedVector3Array(-5.078371, -5.077377, -0.57936513, 4.7881784, 4.787241, 0.5, 4.7881784, -4.787241, 0.5, 5.078371, 5.077377, -0.57936513, -4.7881784, 4.787241, 0.5, 5.078371, -5.077377, -0.57936513, -5.078371, 5.077377, -0.57936513, -4.7881784, -4.787241, 0.5)
+
+[sub_resource type="Animation" id="Animation_fv43g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Door:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-5.4937496, 0, 6.0593653)]
+}
+
+[sub_resource type="Animation" id="Animation_ybkmk"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Door:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9, 1),
+"transitions": PackedFloat32Array(2, -0.5, 1),
+"update": 0,
+"values": [Vector3(-5.4937496, -3.977032, 6.0593653), Vector3(-5.4937496, -0.42884827, 6.0593653), Vector3(-5.4937496, 0, 6.0593653)]
+}
+
+[sub_resource type="Animation" id="Animation_yikjw"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Door:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 1),
+"transitions": PackedFloat32Array(2, -0.5, 1),
+"update": 0,
+"values": [Vector3(-5.4937496, 0, 6.0593653), Vector3(-5.4937496, -0.42884827, 6.0593653), Vector3(-5.4937496, -3.977032, 6.0593653)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ubwb7"]
+_data = {
+&"RESET": SubResource("Animation_fv43g"),
+&"close": SubResource("Animation_ybkmk"),
+&"open": SubResource("Animation_yikjw")
+}
+
+[node name="LeverPuzzle" type="Node3D"]
+script = ExtResource("1_yikjw")
+
+[node name="Lever" parent="." instance=ExtResource("1_gta8d")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 2.7106335, 0, 0.5744971)
+
+[node name="Handle" parent="Lever" index="1"]
+transform = Transform3D(1, 0, 0, 0, 0.7071067, -0.7071067, 0, 0.7071067, 0.7071067, 0, 0, 0)
+
+[node name="Top" parent="Lever/Handle" index="1"]
+mesh = SubResource("ArrayMesh_yikjw")
+
+[node name="Lever2" parent="." instance=ExtResource("1_gta8d")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.5744971)
+
+[node name="Handle" parent="Lever2" index="1"]
+transform = Transform3D(1, 0, 0, 0, 0.7071067, -0.7071067, 0, 0.7071067, 0.7071067, 0, 0, 0)
+
+[node name="Lever3" parent="." instance=ExtResource("1_gta8d")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2.7538488, 0, 0.5744971)
+
+[node name="Handle" parent="Lever3" index="1"]
+transform = Transform3D(1, 0, 0, 0, 0.7071067, -0.7071067, 0, 0.7071067, 0.7071067, 0, 0, 0)
+
+[node name="Top" parent="Lever3/Handle" index="1"]
+mesh = SubResource("ArrayMesh_ybkmk")
+
+[node name="Lever4" parent="." instance=ExtResource("1_gta8d")]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -4.904228, 0, 4.0858283)
+
+[node name="Handle" parent="Lever4" index="1"]
+transform = Transform3D(1, 0, 0, 0, 0.7071067, -0.7071067, 0, 0.7071067, 0.7071067, 0, 0, 0)
+
+[node name="Top" parent="Lever4/Handle" index="1"]
+mesh = SubResource("ArrayMesh_ubwb7")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(-3.333546e-08, 0, 1, 0, 1, 0, -0.76262665, 0, -4.371139e-08, -5.4937496, 0, 6.0593653)
+mesh = SubResource("BoxMesh_gta8d")
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Door"]
+sync_to_physics = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door/AnimatableBody3D"]
+shape = SubResource("ConvexPolygonShape3D_yikjw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_fv43g")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_ybkmk")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.4937496, 0, 2.4574513)
+mesh = SubResource("BoxMesh_ubwb7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_0e72j")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.4937496, 0, 9.51022)
+mesh = SubResource("BoxMesh_ubwb7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D3/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_keuoq")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.2537041, 0, 0, 0, -5.9598033e-08, -1, 0, 1.3634441, -4.371139e-08, 0.27008867, 2.3913207, 5.016203)
+mesh = SubResource("BoxMesh_gk2a1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D4/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_m02fv")
+
+[node name="PuzzleAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ubwb7")
+}
+
+[editable path="Lever"]
+[editable path="Lever2"]
+[editable path="Lever3"]
+[editable path="Lever4"]

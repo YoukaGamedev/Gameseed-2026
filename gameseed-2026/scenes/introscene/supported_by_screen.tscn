@@ -1,0 +1,124 @@
+[gd_scene load_steps=5 format=3 uid="uid://hmiu0xmwfsd0"]
+
+[ext_resource type="Script" uid="uid://bj0523l7aq7p3" path="res://scripts/introscene/supported_by_screen.gd" id="1_fl6yk"]
+[ext_resource type="Texture2D" uid="uid://c2y42uqdwhnmq" path="res://assets/images/logobyurice.jpeg" id="1_ht8pd"]
+[ext_resource type="Theme" uid="uid://c01rxhyb4u6wy" path="res://resources/themes/TextLoadingScreen.tres" id="2_llkch"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fl6yk"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+
+[node name="SupportedByScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fl6yk")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Margin" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -487.0
+offset_top = -264.0
+offset_right = 494.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_llkch")
+theme_override_styles/panel = SubResource("StyleBoxFlat_fl6yk")
+
+[node name="SubHeadline" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -482.0
+offset_top = 64.0
+offset_right = 488.0
+offset_bottom = 395.0
+grow_horizontal = 2
+theme = ExtResource("2_llkch")
+text = "Kami dari tim Blabla mengembangkan game ini sebagai bagian dari partisipasi kami dalam lomba GameSee. Proyek ini dibuat dengan tujuan tidak hanya untuk berkompetisi, tetapi juga untuk mengasah kemampuan kami dalam desain game, pemrograman, dan kerja sama tim."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="SupportedBy" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -482.0
+offset_top = 445.0
+offset_right = 488.0
+offset_bottom = 468.0
+grow_horizontal = 2
+theme = ExtResource("2_llkch")
+text = "Supported By"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Brand" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -346.0
+offset_top = -166.0
+offset_right = 348.0
+offset_bottom = -77.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 11
+alignment = 1
+
+[node name="Image" type="TextureRect" parent="Brand"]
+layout_mode = 2
+texture = ExtResource("1_ht8pd")
+expand_mode = 2
+
+[node name="Image2" type="TextureRect" parent="Brand"]
+layout_mode = 2
+texture = ExtResource("1_ht8pd")
+expand_mode = 2
+
+[node name="Image3" type="TextureRect" parent="Brand"]
+layout_mode = 2
+texture = ExtResource("1_ht8pd")
+expand_mode = 2
+
+[node name="Image4" type="TextureRect" parent="Brand"]
+layout_mode = 2
+texture = ExtResource("1_ht8pd")
+expand_mode = 2
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

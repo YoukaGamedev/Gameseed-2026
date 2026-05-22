@@ -44,7 +44,6 @@ Label/styles/focus = SubResource("StyleBoxFlat_kdnfp")
 Label/styles/normal = SubResource("StyleBoxEmpty_jkvw1")
 
 [node name="MenuScreen" type="Control"]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

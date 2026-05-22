@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbxixtjktaes0"
-path="res://.godot/imported/hslidergrabwhite1.png-e2eca19080d7db1b23a9a1e2afaab98f.ctex"
+uid="uid://cqdx8vupg268g"
+path="res://.godot/imported/arrowdropdownwhite.png-4b4be2b17ffe8e5516a6e01f45520633.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/hslidergrabwhite1.png"
-dest_files=["res://.godot/imported/hslidergrabwhite1.png-e2eca19080d7db1b23a9a1e2afaab98f.ctex"]
+source_file="res://assets/ui/arrowdropdownwhite.png"
+dest_files=["res://.godot/imported/arrowdropdownwhite.png-4b4be2b17ffe8e5516a6e01f45520633.ctex"]
 
 [params]
 

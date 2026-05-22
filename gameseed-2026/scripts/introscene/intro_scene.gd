@@ -25,4 +25,4 @@ func _input(event):
 # 🎮 PINDAH SCENE
 # =========================
 func go_to_menu():
-	get_tree().change_scene_to_file("res://scenes/mainmenu/main_menu_ui.tscn")
+	get_tree().change_scene_to_file("res://scenes/introscene/supported_by_screen.tscn")

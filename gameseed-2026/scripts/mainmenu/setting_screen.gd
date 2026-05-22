@@ -5,8 +5,6 @@ extends Control
 @onready var ui_slider = $Options/UISound/HSlider
 @onready var ambient_slider = $Options/Ambient/HSlider
 
-@onready var fullscreen_toggle = $Options/Fullscreen/CheckBox
-
 func _ready():
 	# set range slider 0 - 100
 	music_slider.min_value = 0
@@ -28,7 +26,6 @@ func _ready():
 	sfx_slider.value_changed.connect(_on_sfx_changed)
 	ui_slider.value_changed.connect(_on_ui_changed)
 	ambient_slider.value_changed.connect(_on_ambient_changed)
-	fullscreen_toggle.toggled.connect(_on_fullscreen_toggled)
 
 # =========================
 # 🔊 CONVERT 0-100 → dB
@@ -63,17 +60,6 @@ func _on_ambient_changed(value):
 	save_settings()
 
 # =========================
-# 🖥️ FULLSCREEN
-# =========================
-func _on_fullscreen_toggled(pressed):
-	if pressed:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	else:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-	
-	save_settings()
-
-# =========================
 # 💾 SAVE
 # =========================
 func save_settings():
@@ -83,7 +69,6 @@ func save_settings():
 	config.set_value("audio", "sfx", sfx_slider.value)
 	config.set_value("audio", "ui", ui_slider.value)
 	config.set_value("audio", "ambient", ambient_slider.value)
-	config.set_value("video", "fullscreen", fullscreen_toggle.button_pressed)
 	
 	config.save("user://settings.cfg")
 
@@ -105,7 +90,6 @@ func load_settings():
 		sfx_slider.value = sfx
 		ui_slider.value = ui
 		ambient_slider.value = ambient
-		fullscreen_toggle.button_pressed = fullscreen
 		
 		# apply ke audio
 		set_bus_volume("Music", music)
@@ -113,11 +97,6 @@ func load_settings():
 		set_bus_volume("UI", ui)
 		set_bus_volume("Ambient", ambient)
 		
-		# apply fullscreen
-		if fullscreen:
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-		else:
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	else:
 		# DEFAULT (kalau belum ada file)
 		music_slider.value = 100

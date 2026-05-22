@@ -1,0 +1,113 @@
+[gd_resource type="Theme" load_steps=12 format=3 uid="uid://dh2qrioxi5xpw"]
+
+[ext_resource type="FontFile" uid="uid://cswspy0p4uftq" path="res://assets/fonts/ALBA____.TTF" id="1_u5mek"]
+[ext_resource type="Texture2D" uid="uid://cqdx8vupg268g" path="res://assets/ui/arrowdropdownwhite.png" id="2_01v8u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_86073"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vltog"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p1yhe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ek4c1"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.94064265, 0.56528443, 2.695322e-06, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x1mop"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.9411765, 0.5647059, 0, 0.6862745)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mvwa4"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.627451, 0.18039216, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_422t4"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.627451, 0.18039216, 0.70980394)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wnmcg"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.7551104, 0.44895726, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xviqc"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.75686276, 0.44705883, 0, 0.7176471)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[resource]
+OptionButton/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+OptionButton/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+OptionButton/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+OptionButton/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+OptionButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+OptionButton/colors/font_outline_color = Color(0, 0, 0, 1)
+OptionButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+OptionButton/constants/arrow_margin = 4
+OptionButton/constants/h_separation = 4
+OptionButton/constants/modulate_arrow = 0
+OptionButton/constants/outline_size = 0
+OptionButton/font_sizes/font_size = 16
+OptionButton/fonts/font = ExtResource("1_u5mek")
+OptionButton/icons/arrow = ExtResource("2_01v8u")
+OptionButton/styles/disabled = SubResource("StyleBoxFlat_86073")
+OptionButton/styles/disabled_mirrored = SubResource("StyleBoxFlat_vltog")
+OptionButton/styles/focus = SubResource("StyleBoxEmpty_p1yhe")
+OptionButton/styles/hover = SubResource("StyleBoxFlat_ek4c1")
+OptionButton/styles/hover_mirrored = SubResource("StyleBoxFlat_x1mop")
+OptionButton/styles/normal = SubResource("StyleBoxFlat_mvwa4")
+OptionButton/styles/normal_mirrored = SubResource("StyleBoxFlat_422t4")
+OptionButton/styles/pressed = SubResource("StyleBoxFlat_wnmcg")
+OptionButton/styles/pressed_mirrored = SubResource("StyleBoxFlat_xviqc")

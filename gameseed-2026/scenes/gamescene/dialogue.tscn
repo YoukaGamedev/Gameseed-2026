@@ -1,0 +1,110 @@
+[gd_scene load_steps=6 format=3 uid="uid://pckkm87r212s"]
+
+[ext_resource type="Script" uid="uid://b7nt6bwniaowa" path="res://scripts/gamescene/dialogue.gd" id="1_tfcpf"]
+[ext_resource type="AudioStream" uid="uid://2ahbyp8eeesd" path="res://assets/sounds/sfxs/typing-text.mp3" id="2_8ri11"]
+[ext_resource type="Theme" uid="uid://c01rxhyb4u6wy" path="res://resources/themes/TextLoadingScreen.tres" id="2_fd2b4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ri11"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xfy4l"]
+
+[node name="Dialogue" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tfcpf")
+
+[node name="Margin" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -487.0
+offset_top = -264.0
+offset_right = 494.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ri11")
+
+[node name="BG" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 477.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_xfy4l")
+
+[node name="Box" type="HBoxContainer" parent="BG"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -445.0
+offset_top = -80.5
+offset_right = 445.0
+offset_bottom = -19.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Names" type="Label" parent="BG/Box"]
+layout_mode = 2
+theme = ExtResource("2_fd2b4")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.79607844)
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 17
+text = "Rizal :"
+
+[node name="NamesShadow" type="Label" parent="BG/Box/Names"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 0.27450982)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39607844)
+theme_override_constants/shadow_outline_size = 23
+theme_override_font_sizes/font_size = 17
+text = "Rizal :"
+
+[node name="Text" type="Label" parent="BG/Box"]
+layout_mode = 2
+theme = ExtResource("2_fd2b4")
+theme_override_font_sizes/font_size = 17
+text = "Lorem Ipsum is simply dummy text of the printing and typesetting industry. "
+
+[node name="TextShadow" type="Label" parent="BG/Box/Text"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 0.47058824)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39607844)
+theme_override_constants/shadow_outline_size = 23
+theme_override_font_sizes/font_size = 17
+text = "Lorem Ipsum is simply dummy text of the printing and typesetting industry. "
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_8ri11")
+bus = &"SFX"
