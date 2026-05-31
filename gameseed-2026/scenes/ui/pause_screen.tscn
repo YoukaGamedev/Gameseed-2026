@@ -19,7 +19,7 @@ expand_margin_left = 32.0
 expand_margin_top = 200.0
 expand_margin_right = 40.0
 expand_margin_bottom = 200.0
-modulate_color = Color(1, 0.627451, 0.18039216, 1)
+modulate_color = Color(0.9999998, 0.6836518, 0.35334194, 1)
 
 [node name="PauseScreen" type="Control"]
 layout_mode = 3

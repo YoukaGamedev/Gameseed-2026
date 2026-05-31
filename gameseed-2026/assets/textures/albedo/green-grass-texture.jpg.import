@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnqcpd7svvdts"
 path.s3tc="res://.godot/imported/green-grass-texture.jpg-4ccb36613e0eef471801b590ff474cd0.s3tc.ctex"
-path.etc2="res://.godot/imported/green-grass-texture.jpg-4ccb36613e0eef471801b590ff474cd0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/albedo/green-grass-texture.jpg"
-dest_files=["res://.godot/imported/green-grass-texture.jpg-4ccb36613e0eef471801b590ff474cd0.s3tc.ctex", "res://.godot/imported/green-grass-texture.jpg-4ccb36613e0eef471801b590ff474cd0.etc2.ctex"]
+dest_files=["res://.godot/imported/green-grass-texture.jpg-4ccb36613e0eef471801b590ff474cd0.s3tc.ctex"]
 
 [params]
 
@@ -23,12 +22,12 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=0
-roughness/src_normal=""
+roughness/mode=1
+roughness/src_normal="res://assets/textures/albedo/green-grass-texture.jpg"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

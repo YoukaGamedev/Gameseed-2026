@@ -76,7 +76,7 @@ text = "Muhammad Syahrialdi Utama"
 [node name="Label7" type="Label" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("1_ixavk")
-text = "Rizal Abdurahman"
+text = "Youka (Rizal a)"
 
 [node name="Label6" type="Label" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
